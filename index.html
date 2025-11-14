@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Business Coach</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #3B81F6, #4dd0e1);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px;
+      max-width: 650px;
+      border-radius: 18px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-weight: 600;
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-weight: 300;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      background: white;
+      color: #3B81F6;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #e3e3e3;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(25px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Welcome to Your AI Business Coach</h1>
+    <p>Your smart assistant is here to guide your business step-by-step.</p>
+    <a class="btn">Chat with AI Coach</a>
+    <p style="margin-top: 20px; opacity: 0.8;">The chatbot will appear at the bottom-right of the screen.</p>
+  </div>
+
+  <!-- Chatbase Embed Code -->
+  <script>
+  (function(){
+      if(!window.chatbase || window.chatbase("getState") !== "initialized"){
+          window.chatbase = (...arguments) => {
+              if(!window.chatbase.q){ window.chatbase.q = [] }
+              window.chatbase.q.push(arguments)
+          }
+          window.chatbase = new Proxy(window.chatbase, {
+              get(target, prop){
+                  if(prop === "q"){ return target.q }
+                  return (...args) => target(prop, ...args)
+              }
+          })
+      }
+
+      const onLoad = function(){
+          const script = document.createElement("script");
+          script.src = "https://www.chatbase.co/embed.min.js";
+          script.id = "TwVyFtzdXWzNCz4MgrM7s"; /* Your chatbot ID */
+          script.domain = "www.chatbase.co";
+          document.body.appendChild(script);
+      };
+
+      if(document.readyState === "complete"){
+          onLoad();
+      } else {
+          window.addEventListener("load", onLoad);
+      }
+  })();
+  </script>
+
+</body>
+</html>
